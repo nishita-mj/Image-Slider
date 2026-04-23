@@ -1,0 +1,87 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+.slider {
+  width: 80%;
+  max-width: 800px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.slides img {
+  width: 100%;
+  display: none;
+  transition: 0.5s ease;
+}
+
+.slides img.active {
+  display: block;
+}
+
+button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  font-size: 30px;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+}
+
+#prev { left: 10px; }
+#next { right: 10px; }
+
+button:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  width: 0%;
+  background: #00ffcc;
+}
+
+.thumbnails {
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.thumbnails img {
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+  opacity: 0.5;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.thumbnails img.active {
+  opacity: 1;
+  border: 2px solid #00ffcc;
+}
